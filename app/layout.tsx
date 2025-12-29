@@ -1,8 +1,6 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import SmokeBackground from "@/components/LiquidBackground";
 import { Inter, Space_Grotesk, Orbitron } from "next/font/google";
-import LiquidBackground from "@/components/LiquidBackground";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -27,7 +25,6 @@ export default function RootLayout({
   return (
     <html lang="pt-br">
       <body className="bg-black">
-        <LiquidBackground />
         <div style={{ position: "relative", zIndex: 10 }}>
           <Navbar />
           {children}
