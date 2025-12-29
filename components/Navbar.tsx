@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { orbitron } from "@/app/layout";
+import Image from "next/image";
 
 const navLinks = [
   { label: "Sobre Nós", href: "/about" },
@@ -89,25 +90,14 @@ px-4 md:px-6
 backdrop-blur-xl
 shadow-[0_8px_32px_rgba(0,0,0,0.20)]"
         >
-          {/* Logo */}
-          {/* Logo com efeito elétrico */}
           <Link
             href="/"
-            className="group relative flex select-none items-center gap-1 electric-logo"
+            className="relative flex select-none items-center gap-1 led-logo"
             aria-label="DigitalBase"
           >
-            <span className="logo-word text-white">Digital</span>
-            <span className="logo-word text-orange-500">Base</span>
-
-            {/* raio */}
-            <svg
-              className="electric-bolt"
-              viewBox="0 0 200 60"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <path d="M0,30 L25,18 L50,35 L75,12 L100,30 L125,15 L150,38 L175,22 L200,30" />
-            </svg>
+            <span className="led-text led-white">Digital</span>
+            <span className="led-text led-orange">Base</span>
+            <span className="led-text led-white">Tech</span>
           </Link>
 
           {/* Links desktop */}
