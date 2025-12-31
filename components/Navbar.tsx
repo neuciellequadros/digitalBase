@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { orbitron } from "@/app/layout";
-import Image from "next/image";
 
 const navLinks = [
-  { label: "Sobre Nós", href: "/about" },
+  { label: "Sobre Nós", href: "/#about" },
   { label: "Serviços", href: "/services" },
   { label: "Planos", href: "/plans" },
   { label: "Contato", href: "/contact" },
@@ -18,8 +17,9 @@ export default function Navbar() {
 
   const [visible, setVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const [onLightSection, setOnLightSection] = useState(false);
 
   const whatsappHref =
     "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20site%20para%20meu%20neg%C3%B3cio.";
@@ -30,29 +30,41 @@ export default function Navbar() {
     [pathname]
   );
 
+  // scroll hide/show
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      const current = window.scrollY;
 
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setVisible(false);
-      } else {
-        setVisible(true);
-      }
+      if (current > lastScrollY && current > 80) setVisible(false);
+      else setVisible(true);
 
-      setLastScrollY(currentScrollY);
+      setLastScrollY(current);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
-  // Fecha menu mobile ao trocar de rota
+  // detecta a seção clara
+  useEffect(() => {
+    const target = document.querySelector(".about-section");
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnLightSection(entry.isIntersecting),
+      { threshold: 0.3 }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  // fecha menu ao mudar rota
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Bloqueia scroll do body quando menu mobile estiver aberto
+  // trava scroll quando menu mobile aberto
   useEffect(() => {
     if (!mobileOpen) return;
     const prev = document.body.style.overflow;
@@ -62,7 +74,7 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Fecha no ESC
+  // fecha com ESC
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
@@ -79,28 +91,45 @@ export default function Navbar() {
       ].join(" ")}
       style={{ fontFamily: orbitron.style.fontFamily }}
     >
-      {/* Barra de vidro full-width */}
       <div className="mx-4 md:mx-6">
-        <div
-          className="flex h-[72px] w-full items-center justify-between rounded-xl
-border border-white/15
-bg-white/3
-bg-gradient-to-b from-white/8 to-white/0
-px-4 md:px-6
-backdrop-blur-xl
-shadow-[0_8px_32px_rgba(0,0,0,0.20)]"
-        >
-          <Link
-            href="/"
-            className="relative flex select-none items-center gap-1 led-logo"
-            aria-label="DigitalBase"
-          >
-            <span className="led-text led-white">Digital</span>
-            <span className="led-text led-orange">Base</span>
-            <span className="led-text led-white">Tech</span>
+        <div className="relative flex h-[72px] w-full items-center justify-between rounded-xl border border-white/15 bg-white/3 bg-gradient-to-b from-white/8 to-white/0 px-4 md:px-6 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.20)]">
+          {/* LOGO */}
+          <Link href="/" className="flex select-none items-center gap-1">
+            <span
+              className={[
+                "led-text transition-all duration-300",
+                onLightSection
+                  ? "text-black drop-shadow-[0_0_6px_rgba(0,0,0,0.4)]"
+                  : "led-white",
+              ].join(" ")}
+            >
+              Digital
+            </span>
+
+            <span
+              className={[
+                "led-text transition-all duration-300",
+                onLightSection
+                  ? "text-orange-500 drop-shadow-[0_0_8px_rgba(255,140,0,0.5)]"
+                  : "led-orange",
+              ].join(" ")}
+            >
+              Base
+            </span>
+
+            <span
+              className={[
+                "led-text transition-all duration-300",
+                onLightSection
+                  ? "text-black drop-shadow-[0_0_6px_rgba(0,0,0,0.4)]"
+                  : "led-white",
+              ].join(" ")}
+            >
+              Tech
+            </span>
           </Link>
 
-          {/* Links desktop */}
+          {/* DESKTOP */}
           <nav className="hidden items-center gap-20 md:flex">
             {navLinks.map((link) => {
               const isActive = isActiveLink(link.href);
@@ -110,9 +139,11 @@ shadow-[0_8px_32px_rgba(0,0,0,0.20)]"
                   key={link.href}
                   href={link.href}
                   className={[
-                    "relative text-[15px] font-semibold tracking-[-0.01em] transition",
+                    "relative text-[15px] font-semibold transition",
                     isActive
                       ? "text-orange-500"
+                      : onLightSection
+                      ? "text-black/70 hover:text-orange-500"
                       : "text-white/80 hover:text-orange-500",
                   ].join(" ")}
                 >
@@ -128,111 +159,76 @@ shadow-[0_8px_32px_rgba(0,0,0,0.20)]"
             })}
           </nav>
 
-          {/* Ações (desktop) */}
+          {/* BOTÃO (desktop) */}
           <div className="hidden md:flex items-center gap-3">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-orange-500 bg-orange-500 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 hover:border-orange-600 active:scale-[0.98]"
+              className="rounded-md bg-orange-500 px-5 py-2 text-sm font-semibold text-white shadow transition hover:bg-orange-600"
             >
               WhatsApp
             </a>
           </div>
 
-          {/* Botão hamburguer (mobile) */}
+          {/* MOBILE - botão hamburger */}
           <button
             type="button"
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white transition hover:bg-white/10 active:scale-[0.98]"
+            className={[
+              "md:hidden flex h-10 w-10 items-center justify-center rounded-md border border-white/10 transition",
+              onLightSection ? "text-black" : "text-white",
+            ].join(" ")}
           >
-            {/* Ícone */}
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="opacity-90"
-            >
-              {mobileOpen ? (
-                <path
-                  d="M6 6L18 18M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M4 7H20M4 12H20M4 17H20"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
+            {mobileOpen ? "✕" : "☰"}
           </button>
-        </div>
-      </div>
 
-      {/* Overlay + Drawer mobile */}
-      <div
-        className={[
-          "md:hidden fixed inset-0 z-40 transition",
-          mobileOpen ? "pointer-events-auto" : "pointer-events-none",
-        ].join(" ")}
-        aria-hidden={!mobileOpen}
-      >
-        {/* Overlay */}
-        <div
-          className={[
-            "absolute inset-0 bg-black/60 transition-opacity",
-            mobileOpen ? "opacity-100" : "opacity-0",
-          ].join(" ")}
-          onClick={() => setMobileOpen(false)}
-        />
+          {/* MOBILE MENU (drawer) */}
+          {mobileOpen && (
+            <>
+              {/* overlay */}
+              <div
+                className="fixed inset-0 z-40 bg-black/50 md:hidden"
+                onClick={() => setMobileOpen(false)}
+              />
 
-        {/* Painel */}
-        <div
-          className={[
-            "absolute left-0 right-0 top-[88px] mx-4 rounded-xl border border-white/10 bg-black/70 backdrop-blur-md shadow-xl",
-            "transition-all duration-300",
-            mobileOpen
-              ? "translate-y-0 opacity-100"
-              : "-translate-y-3 opacity-0",
-          ].join(" ")}
-        >
-          <nav className="flex flex-col gap-2 p-4">
-            {navLinks.map((link) => {
-              const isActive = isActiveLink(link.href);
+              {/* painel */}
+              <div className="fixed right-4 top-[88px] z-50 w-[calc(100%-2rem)] max-w-sm rounded-xl border border-white/15 bg-black/70 backdrop-blur-xl p-4 shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:hidden">
+                <nav className="flex flex-col gap-3">
+                  {navLinks.map((link) => {
+                    const isActive = isActiveLink(link.href);
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={[
-                    "rounded-lg px-3 py-3 text-[15px] font-semibold transition",
-                    isActive
-                      ? "bg-orange-500/10 text-orange-400 border border-orange-500/30"
-                      : "text-white/85 hover:bg-white/5 hover:text-orange-400 border border-transparent",
-                  ].join(" ")}
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={[
+                          "rounded-lg px-3 py-3 text-base font-semibold transition",
+                          isActive
+                            ? "bg-white/10 text-orange-500"
+                            : "text-white/90 hover:bg-white/10",
+                        ].join(" ")}
+                      >
+                        {link.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 block w-full rounded-lg bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-white shadow transition hover:bg-orange-600"
                 >
-                  {link.label}
-                </Link>
-              );
-            })}
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-flex items-center justify-center rounded-md border border-orange-500 bg-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 hover:border-orange-600 active:scale-[0.98]"
-            >
-              WhatsApp
-            </a>
-          </nav>
+                  WhatsApp
+                </a>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </header>

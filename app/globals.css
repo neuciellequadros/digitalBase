@@ -75,3 +75,298 @@ body {
     animation: none !important;
   }
 }
+
+/* ===== Card Scan (Diagnóstico) ===== */
+.card-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* leve “vidro”/diagnóstico */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 140, 0, 0) 0%,
+    rgba(255, 140, 0, 0.06) 45%,
+    rgba(255, 140, 0, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* A linha do scan */
+.card-scan::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  top: -30%;
+  width: 140%;
+  height: 22%;
+  pointer-events: none;
+
+  /* “faixa” do scanner (com um núcleo forte + blur) */
+  background: linear-gradient(
+    90deg,
+    rgba(255, 140, 0, 0) 0%,
+    rgba(255, 140, 0, 0.08) 30%,
+    rgba(255, 140, 0, 0.38) 50%,
+    rgba(255, 140, 0, 0.08) 70%,
+    rgba(255, 140, 0, 0) 100%
+  );
+
+  filter: blur(0.2px) drop-shadow(0 0 14px rgba(255, 140, 0, 0.55));
+  opacity: 0;
+  transform: translateY(-120%) skewY(-8deg);
+}
+
+/* Ativa no hover */
+.card-scan:hover::before {
+  opacity: 1;
+}
+
+.card-scan:hover::after {
+  opacity: 1;
+  animation: cardScanMove 850ms ease-out both;
+}
+
+@keyframes cardScanMove {
+  0% {
+    transform: translateY(-130%) skewY(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420%) skewY(-8deg);
+    opacity: 0;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .card-scan:hover::after {
+    animation: none !important;
+    opacity: 0.9;
+    transform: translateY(120%) skewY(-8deg);
+  }
+}
+
+/* ========= Scrollbar Custom ========= */
+/* Para navegadores baseados em WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #ff8c00;
+  border-radius: 6px;
+  border: 3px solid #f1f1f1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #e67600;
+}
+/* Para Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff8c00 #f1f1f1;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #e67600;
+}
+
+.navbar-theme-light .led-text {
+  color: #000 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* =========================
+   FLIP CARD (garantido)
+   ========================= */
+
+.db-flip {
+  position: relative;
+  height: 280px; /* tamanho controlado */
+  width: 100%; /* respeita a grid */
+  max-width: 100%;
+  border-radius: 16px;
+  perspective: 1200px;
+}
+
+.db-flip__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 16px;
+}
+
+/* hover flip */
+.db-flip:hover .db-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.db-flip__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  backface-visibility: hidden; /* ✅ */
+  -webkit-backface-visibility: hidden; /* ✅ safari */
+}
+
+/* frente */
+.db-flip__front {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* verso */
+.db-flip__back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #0f0f0f, #1b1b1b);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* imagem */
+.db-flip__media {
+  position: relative;
+  height: 170px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.db-flip__img {
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 420ms ease;
+}
+
+.db-flip:hover .db-flip__img {
+  transform: scale(1.1);
+}
+
+/* overlay escuro na imagem */
+.db-flip__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+/* texto */
+.db-flip__body {
+  padding: 18px;
+}
+
+.db-flip__title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.db-flip__title--back {
+  color: #fff;
+}
+
+.db-flip__desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.db-flip__cta {
+  margin-top: 14px;
+  font-weight: 800;
+  color: rgba(249, 115, 22, 0.95);
+}
+
+/* acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .db-flip__inner,
+  .db-flip__img {
+    transition: none !important;
+  }
+  .db-flip:hover .db-flip__inner {
+    transform: none !important;
+  }
+}
+/* =========================
+   AUTO CAROUSEL (SERVICES)
+   ========================= */
+
+@keyframes db-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.db-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.db-marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+  animation: db-marquee 14s linear infinite;
+}
+
+/* pausa ao passar mouse */
+.db-marquee:hover .db-marquee-track {
+  animation-play-state: paused;
+}
+
+.db-marquee-item {
+  flex: 0 0 auto;
+  width: 320px;
+}
+
+@media (max-width: 768px) {
+  .db-marquee-item {
+    width: 280px;
+  }
+}
+
+/* Se você quer que fique “mais oval” na faixa */
+.db-marquee-frame {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  padding: 18px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-marquee-track {
+    animation: none !important;
+  }
+}
