@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Inter, Space_Grotesk, Orbitron } from "next/font/google";
@@ -24,10 +25,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-br">
-      <body className="bg-black">
+      <body className="bg-black text-white min-h-screen" style={inter.style}>
         <div style={{ position: "relative", zIndex: 10 }}>
           <Navbar />
           {children}
+          <Footer />
         </div>
       </body>
     </html>

@@ -46,6 +46,9 @@ export default function Footer() {
                   <span className="text-xl font-bold tracking-tight text-orange-500">
                     Base
                   </span>
+                  <span className="text-xl font-bold tracking-tight text-white">
+                    Tech
+                  </span>
                 </Link>
 
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
@@ -124,7 +127,6 @@ export default function Footer() {
 
                   {/* CTA (sempre “respira”, no mobile vira full width) */}
                   <div className="sm:col-span-2 lg:col-span-1">
-                    <p className="text-sm font-bold text-white">CTA</p>
                     <p className="mt-4 text-sm text-white/70">
                       Quer um site com visual premium e performance?
                     </p>
@@ -155,7 +157,7 @@ export default function Footer() {
             {/* BOTTOM: empilha no mobile, lado a lado no desktop */}
             <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
               <p className="text-xs text-white/60">
-                © {year} DigitalBase. Todos os direitos reservados.
+                © {year} DigitalBaseTech. Todos os direitos reservados.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-4 md:justify-end">
