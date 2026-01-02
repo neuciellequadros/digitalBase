@@ -4,7 +4,7 @@ export default function PrivacyPage() {
   const updatedAt = "02 de janeiro de 2026";
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-black text-white mt-10">
       {/* HERO */}
       <section className="relative overflow-hidden pt-24 pb-10">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black" />
