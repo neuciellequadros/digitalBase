@@ -91,7 +91,7 @@ export default function ServicesPage() {
             </Link>
 
             <a
-              href="https://wa.me/5500000000000?text=Quero%20um%20diagn%C3%B3stico%20digital"
+              href="https://wa.me/5542984330792?text=Quero%20um%20diagn%C3%B3stico%20digital"
               target="_blank"
               className="rounded-xl bg-orange-500 px-8 py-3 font-extrabold text-black hover:bg-orange-400 transition"
             >
