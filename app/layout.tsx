@@ -1,6 +1,8 @@
-import Footer from "@/components/Footer";
 import "./globals.css";
+
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
 import { Inter, Space_Grotesk, Orbitron } from "next/font/google";
 
 export const inter = Inter({
@@ -20,12 +22,10 @@ export const orbitron = Orbitron({
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-br">
-      <body className="bg-black text-white min-h-screen" style={inter.style}>
+    <html lang="pt-BR">
+      <body className="min-h-screen bg-black text-white" style={inter.style}>
         <div style={{ position: "relative", zIndex: 10 }}>
           <Navbar />
           {children}
