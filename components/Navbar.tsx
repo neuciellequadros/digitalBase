@@ -22,7 +22,7 @@ export default function Navbar() {
   const [onLightSection, setOnLightSection] = useState(false);
 
   const whatsappHref =
-    "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20site%20para%20meu%20neg%C3%B3cio.";
+    "https://wa.me/5542984330792?text=Ol%C3%A1!%20Quero%20um%20site%20para%20meu%20neg%C3%B3cio.";
 
   const isActiveLink = useMemo(
     () => (href: string) =>

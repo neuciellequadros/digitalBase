@@ -42,7 +42,7 @@ const services: Service[] = [
 ];
 
 export default function AboutSection() {
-  const loop = [...services, ...services]; // carrossel infinito
+  const loop = [...services, ...services];
 
   return (
     <section
