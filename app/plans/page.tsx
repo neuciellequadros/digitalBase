@@ -344,7 +344,7 @@ export default function PlansPage() {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20para%20escolher%20um%20plano."
+              href="https://wa.me/5542984330792?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20para%20escolher%20um%20plano."
               target="_blank"
               rel="noreferrer"
               className="rounded-xl bg-orange-500 px-6 py-3 font-extrabold text-black hover:bg-orange-400 transition"
