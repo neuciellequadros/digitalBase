@@ -89,7 +89,7 @@ export default function Footer() {
                       </li>
                       <li>
                         <a
-                          href="https://wa.me/5500000000000"
+                          href="https://wa.me/5542998765432?text=Ol%C3%A1!%20Quero%20um%20site%20profissional."
                           className="text-sm text-white/70 transition hover:text-orange-400"
                         >
                           WhatsApp

@@ -118,7 +118,7 @@ export default function PlansPage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20entender%20qual%20plano%20%C3%A9%20o%20ideal%20para%20meu%20neg%C3%B3cio."
+                href="https://wa.me/5542984330792?text=Ol%C3%A1!%20Quero%20entender%20qual%20plano%20%C3%A9%20o%20ideal%20para%20meu%20neg%C3%B3cio."
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-xl bg-orange-500 px-6 py-3 font-extrabold text-black hover:bg-orange-400 transition"
@@ -188,7 +188,7 @@ export default function PlansPage() {
               </ul>
 
               <a
-                href={`https://wa.me/5500000000000?text=${encodeURIComponent(
+                href={`https://wa.me/5542984330792?text=${encodeURIComponent(
                   p.waText
                 )}`}
                 target="_blank"

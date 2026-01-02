@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-const WHATSAPP = "5500000000000"; // <-- troque pelo seu (55DDDNUMERO)
+const WHATSAPP = "5542984330792";
 const CITY = "Castro - PR";
 
 export default function ContactPage() {
