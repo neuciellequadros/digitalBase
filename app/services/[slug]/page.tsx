@@ -115,7 +115,7 @@ export default async function ServiceDetailsPage({
             </ul>
 
             <a
-              href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20detalhes%20sobre%20um%20servi%C3%A7o."
+              href="https://wa.me/5542984330792?text=Ol%C3%A1!%20Quero%20detalhes%20sobre%20um%20servi%C3%A7o."
               target="_blank"
               rel="noreferrer"
               className="mt-10 inline-flex rounded-xl bg-orange-500 px-6 py-3 font-extrabold text-black hover:bg-orange-400 transition"
